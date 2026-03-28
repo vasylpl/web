@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrace - Farnost Přeštice</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <h2>Administrace webu</h2>
+        
+        <button id="logout-btn" class="logout-btn logout-top">Odhlásit se</button>
+
+        <form id="admin-form" class="admin-section">
+            <h3 class="section-title">1. Vzhled a nadpis</h3>
+            <div class="input-group">
+                <label for="title">Hlavní nadpis:</label>
+                <input type="text" id="title" placeholder="Např. Farnost Přeštice" required>
+            </div>
+            <div class="input-group">
+                <label for="bg-color">Barva pozadí webu:</label>
+                <input type="color" id="bg-color" value="#ffffff">
+            </div>
+            <button type="submit" class="save-btn">Uložit vzhled</button>
+            <p id="status-message" class="status-msg"></p>
+        </form>
+
+        <form id="event-form" class="admin-section">
+            <h3 class="section-title">2. Přidat novou akci / bohoslužbu</h3>
+            <div class="input-group">
+                <label for="event-datetime">Datum a čas:</label>
+                <input type="text" id="event-datetime" placeholder="Např. Neděle 9:00" required>
+            </div>
+            <div class="input-group">
+                <label for="event-title">Název akce:</label>
+                <input type="text" id="event-title" placeholder="Např. Mše svatá (pro rodiny s dětmi)" required>
+            </div>
+            <button type="submit" class="save-btn btn-event">Přidat akci do kalendáře</button>
+            <p id="event-status" class="status-msg"></p>
+        </form>
+
+        <form id="gallery-form" class="admin-section">
+            <h3 class="section-title">3. Přidat fotku do galerie</h3>
+            <div class="input-group">
+                <label for="photo-url">Odkaz na fotku (URL):</label>
+                <input type="url" id="photo-url" placeholder="https://..." required>
+            </div>
+            <div class="input-group">
+                <label for="photo-caption">Krátký popisek:</label>
+                <input type="text" id="photo-caption" placeholder="Např. Farní tábor 2026" required>
+            </div>
+            <button type="submit" class="save-btn btn-gallery">Přidat fotku</button>
+            <p id="gallery-status" class="status-msg"></p>
+        </form>
+
+        <div class="print-section admin-section">
+            <h3 class="section-title">4. Přehled rezervací prohlídek</h3>
+            <button onclick="window.print()" class="print-btn">🖨️ Vytisknout přehled</button>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Jméno skupiny</th>
+                        <th>Počet osob</th>
+                        <th>E-mail</th>
+                        <th>Stav</th>
+                        <th>Akce</th>
+                    </tr>
+                </thead>
+                <tbody id="reservations-list">
+                    <tr>
+                        <td>Skauti Plzeň</td>
+                        <td>15</td>
+                        <td>skauti@email.cz</td>
+                        <td class="status-pending">Čeká na schválení</td>
+                        <td>
+                            <button class="approve-btn">Schválit</button>
+                            <button class="reject-btn">Zamítnout</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Rodina Novákova</td>
+                        <td>4</td>
+                        <td>novak@email.cz</td>
+                        <td class="status-approved">Schváleno</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // JS logika zůstává stejná (ochrana, odhlášení, odesílání formulářů)
+        const token = localStorage.getItem('adminToken');
+        if (!token) window.location.href = 'login.html'; 
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('adminToken'); 
+            window.location.href = 'login.html'; 
+        });
+
+        document.getElementById('admin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const backgroundColor = document.getElementById('bg-color').value;
+            const statusMessage = document.getElementById('status-message');
+            try {
+                const response = await fetch('http://localhost:5000/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ title, backgroundColor })
+                });
+                if (response.ok) {
+                    statusMessage.innerText = 'Vzhled uložen!';
+                    statusMessage.className = 'status-msg success';
+                } else {
+                    statusMessage.innerText = 'Chyba při ukládání.';
+                    statusMessage.className = 'status-msg error';
+                }
+            } catch (error) {
+                statusMessage.innerText = 'Nelze se spojit se serverem.';
+                statusMessage.className = 'status-msg error';
+            }
+        });
+
+        document.getElementById('event-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('event-status');
+            status.innerText = 'Tlačítko funguje! (Čeká na napojení backendu)';
+            status.className = 'status-msg success';
+            document.getElementById('event-form').reset(); 
+        });
+
+        document.getElementById('gallery-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('gallery-status');
+            status.innerText = 'Tlačítko funguje! (Čeká na napojení backendu)';
+            status.className = 'status-msg success';
+            document.getElementById('gallery-form').reset(); 
+        });
+    </script>
+</body>
+</html>

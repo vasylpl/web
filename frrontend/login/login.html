@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihlášení - Farnost Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Administrace</h2>
+        <form id="login-form">
+            <input type="email" id="email" placeholder="E-mail administrátora" required>
+            <input type="password" id="password" placeholder="Heslo" required>
+            <button type="submit">Přihlásit se</button>
+            <p id="error-message" class="error-msg"></p>
+        </form>
+    </div>
+
+    <script>
+        // JS pro odeslání přihlašovacích údajů na backend
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            try {
+                const response = await fetch('http://localhost:5000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('adminToken', data.token);
+                    // Přesměrování na admin panel - cestu si případně uprav podle toho, kde bude admin.html ležet
+                    window.location.href = 'admin.html'; 
+                } else {
+                    errorMessage.innerText = data.error || 'Chyba při přihlášení.';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Chyba spojení:', error);
+                errorMessage.innerText = 'Nelze se spojit se serverem. Běží ti backend?';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

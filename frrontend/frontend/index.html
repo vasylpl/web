@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moderní webová stránka s ostrým, čistým designem">
+    <title>Moderní Web - Sharp Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header s navigací -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>SHARP<span class="accent">DESIGN</span></h1>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">Domů</a></li>
+                        <li><a href="#features" class="nav-link">Funkce</a></li>
+                        <li><a href="#about" class="nav-link">O nás</a></li>
+                        <li><a href="#contact" class="nav-link">Kontakt</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Moderní Design<br>S <span class="accent">Ostrými</span> Liniemi</h2>
+                    <p class="hero-subtitle">Čistý, precizní a profesionální vzhled inspirovaný klasickou architekturou</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Začít Nyní</button>
+                        <button class="btn btn-secondary">Zjistit Více</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features sekce -->
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Naše <span class="accent">Funkce</span></h2>
+                <p class="section-subtitle">Moderní technologie s klasickým přístupem</p>
+                
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Rychlý Výkon</h3>
+                        <p class="feature-description">Optimalizovaný kód pro maximální rychlost a efektivitu vašich projektů.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3 class="feature-title">Čistý Design</h3>
+                        <p class="feature-description">Ostré linie a minimalistický přístup pro profesionální vzhled.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Responzivní</h3>
+                        <p class="feature-description">Perfektní zobrazení na všech zařízeních od mobilu po desktop.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3 class="feature-title">Bezpečný</h3>
+                        <p class="feature-description">Moderní bezpečnostní standardy pro ochranu vašich dat.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">♿</div>
+                        <h3 class="feature-title">Přístupný</h3>
+                        <p class="feature-description">ARIA labels a sémantické značení pro všechny uživatele.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h3 class="feature-title">Konfigurovatelný</h3>
+                        <p class="feature-description">Snadno přizpůsobitelný design podle vašich potřeb.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About sekce -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span>📐</span>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <h2 class="section-title">O <span class="accent">Našem</span> Přístupu</h2>
+                        <p>Náš design je inspirován klasickou architekturou s důrazem na ostré linie, precizní proporce a vysoký kontrast.</p>
+                        <p>Kombinujeme moderní technologie s nadčasovými designovými principy pro vytvoření webových stránek, které jsou nejen krásné, ale také funkční a přístupné.</p>
+                        <ul class="about-list">
+                            <li>✓ Moderní HTML5 a CSS3</li>
+                            <li>✓ Node.js backend</li>
+                            <li>✓ Vanilla JavaScript</li>
+                            <li>✓ Mobile-first přístup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact sekce -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Spojte Se <span class="accent">S Námi</span></h2>
+                <p class="section-subtitle">Máte dotaz nebo projekt? Rádi vám pomůžeme!</p>
+                
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Jméno</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Předmět</label>
+                        <input type="text" id="subject" name="subject" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Zpráva</label>
+                        <textarea id="message" name="message" class="form-textarea" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Odeslat Zprávu</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3 class="footer-title">SHARP<span class="accent">DESIGN</span></h3>
+                    <p class="footer-text">Moderní webový design s klasickým přístupem.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Navigace</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Domů</a></li>
+                        <li><a href="#features">Funkce</a></li>
+                        <li><a href="#about">O nás</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </dialog>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Kontakt</h4>
+                    <ul class="footer-links">
+                        <li>Email: info@example.com</li>
+                        <li>Tel: +420 123 456 789</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Sociální Sítě</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">FB</a>
+                        <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">LI</a>
+                        <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SharpDesign. Všechna práva vyhrazena.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3 class="cookie-title">🍪 Používáme cookies</h3>
+                <p>Používáme cookies pro zlepšení vašeho zážitku. Pokračováním souhlasíte s našimi podmínkami.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="btn btn-secondary btn-small" id="cookieSettings">Nastavení</button>
+                <button class="btn btn-primary btn-small" id="cookieAccept">Přijmout vše</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
